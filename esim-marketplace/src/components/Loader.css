@@ -14,13 +14,41 @@
   justify-content: center;
 }
 
-.loading-logo {
-  height: 60px;
-  width: auto;
-  animation: logoPulse 1.5s infinite alternate ease-in-out;
+.logo-wrapper {
+  position: relative;
+  width: 200px;
+  height: auto;
+  aspect-ratio: 64 / 31; /* Matching the logo.svg intrinsic viewbox */
+  display: block;
 }
 
-@keyframes logoPulse {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  100% { transform: scale(1.05); opacity: 1; }
+.loading-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.reveal-grid {
+  position: absolute;
+  inset: -1px; /* Slightly overflow to prevent subpixel rendering edges */
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  z-index: 2;
+}
+
+.grid-block {
+  background-color: var(--bg-color);
+  width: 100%;
+  height: 100%;
+  /* Blocks start fully occluding the logo, then shrink/fade out */
+  transform-origin: center;
+  animation: gridFadeOut 0.5s ease-out forwards;
+}
+
+@keyframes gridFadeOut {
+  0% { transform: scale(1); opacity: 1; border-radius: 0%; }
+  50% { border-radius: 10%; }
+  100% { transform: scale(0); opacity: 0; border-radius: 50%; }
 }

@@ -1,4 +1,9 @@
 import React from 'react';
+import bgShape from '../assets/Subtract.svg';
+import personImg from '../assets/Person.svg';
+import cardData from '../assets/image 39.svg';
+import cardPricing from '../assets/image 63.svg';
+import cardGb from '../assets/image 74.svg';
 import './HeroSection.css';
 
 const HeroSection = () => {
@@ -68,19 +73,19 @@ const HeroSection = () => {
         {/* Right Image/Assets */}
         <div className="hero-assets animate-fadeIn-slow">
           <div className="image-wrapper">
-            <img src="/src/assets/Subtract.svg" alt="Background pattern" className="background-shape animate-slideUp" />
+            <img src={bgShape} alt="Background pattern" className="background-shape animate-slideUp" />
             
-            <img src="/src/assets/Person.svg" alt="Woman using phone" className="main-person-img" />
+            <img src={personImg} alt="Woman using phone" className="main-person-img" />
             
             {/* Floating UI Cards */}
             <div className="floating-card card-japan-data">
-                <img src="/src/assets/image 39.svg" alt="Japan Data Card" />
+                <img src={cardData} alt="Japan Data Card" />
             </div>
             <div className="floating-card card-japan-pricing">
-                <img src="/src/assets/image 63.svg" alt="Data Pricing Card" />
+                <img src={cardPricing} alt="Data Pricing Card" />
             </div>
             <div className="floating-card card-gb">
-                <img src="/src/assets/image 74.svg" alt="GB Card" />
+                <img src={cardGb} alt="GB Card" />
             </div>
           </div>
         </div>

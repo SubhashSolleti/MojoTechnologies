@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import logoImg from '../assets/logo.svg';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -8,7 +9,7 @@ const Navbar = () => {
     <nav className="navbar">
       <div className="container nav-container">
         <div className="nav-logo">
-          <img src="/src/assets/logo.svg" alt="Mojo Logo" />
+          <img src={logoImg} alt="Mojo Logo" />
         </div>
 
         {/* Desktop Links */}
