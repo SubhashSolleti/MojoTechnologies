@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Colors */
@@ -25,12 +25,19 @@
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-dark);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow: hidden; /* No scroll on desktop — hero fills viewport */
+}
+
+/* Re-enable scroll on mobile */
+@media (max-width: 900px) {
+  body {
+    overflow: auto;
+  }
 }
 
 a {
@@ -50,7 +57,7 @@ button {
   width: 100%;
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 60px;
 }
 
 /* Keyframe Animations */

@@ -1,69 +1,91 @@
+/* ════════════════════════════════════════
+   HERO SECTION — pixel-matched to design
+   Base design: 1440 × 780px, padding 60px
+   Left col: ~44%   Right col: ~56%
+   ════════════════════════════════════════ */
+
 .hero-section {
-  padding-top: calc(var(--nav-height) + 60px);
-  min-height: 100vh;
-  padding-bottom: 60px;
-  overflow: hidden;
+  padding-top: calc(var(--nav-height) + 72px);
+  height: 100vh;
+  padding-bottom: 72px;
+  overflow: visible;
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
+/* ── Two-column container ─────────────── */
 .hero-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: 48px;
+  width: 100%;
 }
 
+/* ── LEFT column (44%) ────────────────── */
 .hero-content {
-  flex: 1;
-  max-width: 580px;
+  flex: 0 0 44%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-title {
-  font-size: 4.5rem;
-  line-height: 1.1;
+  font-size: 3.5rem;
+  line-height: 1.12;
   font-weight: 800;
   color: var(--text-dark);
-  margin-bottom: 32px;
-  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+}
+
+.hero-title span {
+  color: var(--primary-blue);
 }
 
 .hero-bullets {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 40px;
+  gap: 12px;
+  margin-bottom: 32px;
 }
 
 .bullet-item {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .bullet-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
   background-color: rgba(0, 102, 255, 0.08);
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .bullet-item p {
-  font-size: 1.1rem;
+  font-size: 0.975rem;
   font-weight: 500;
-  color: var(--text-dark);
+  color: #444;
+  line-height: 1.4;
 }
 
 .hero-search-area {
-  margin-bottom: 40px;
+  margin-bottom: 28px;
+  width: 100%;
 }
 
 .search-label {
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   color: var(--text-dark);
 }
 
@@ -72,21 +94,22 @@
   align-items: center;
   background-color: var(--white);
   border-radius: var(--border-radius-pill);
-  padding: 8px 16px 8px 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-  border: 1px solid var(--border-light);
-  margin-bottom: 24px;
+  padding: 6px 12px 6px 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  border: 1.5px solid var(--border-light);
+  margin-bottom: 18px;
   transition: all 0.3s;
+  width: 100%;
 }
 
 .search-box:focus-within {
-  box-shadow: 0 12px 32px rgba(0, 102, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 102, 255, 0.14);
   border-color: var(--primary-blue);
 }
 
 .search-icon-wrapper {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   background-color: var(--primary-blue);
   border-radius: 50%;
   display: flex;
@@ -100,8 +123,8 @@
   border: none;
   background: transparent;
   outline: none;
-  font-size: 1.1rem;
-  padding: 0 16px;
+  font-size: 0.95rem;
+  padding: 0 12px;
   font-family: inherit;
   font-weight: 500;
   color: var(--text-dark);
@@ -109,43 +132,47 @@
 
 .flags-row {
   display: flex;
-  gap: 16px;
+  gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
 }
 
 .flag-item {
-  font-size: 2rem;
+  font-size: 1.6rem;
   line-height: 1;
-  padding: 8px;
+  padding: 6px 8px;
   background: var(--white);
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
 }
 
 .flag-item:hover {
-  transform: scale(1.1) translateY(-4px);
+  transform: scale(1.12) translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.15);
 }
 
 .primary-btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background-color: var(--primary-blue);
   color: var(--white);
-  font-size: 1.15rem;
+  font-size: 0.975rem;
   font-weight: 600;
-  padding: 16px 36px;
+  padding: 14px 30px;
   border-radius: var(--border-radius-pill);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .primary-btn:hover {
   background-color: var(--primary-blue-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.3);
+  box-shadow: 0 10px 28px rgba(0, 102, 255, 0.3);
 }
 
 .btn-arrow {
@@ -153,43 +180,55 @@
 }
 
 .primary-btn:hover .btn-arrow {
-  transform: translateX(6px);
+  transform: translateX(5px);
 }
 
-/* Right Assets Area */
+/* ── RIGHT column (56%) ───────────────── */
 .hero-assets {
-  flex: 1;
+  flex: 0 0 56%;
+  min-width: 0;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end; /* Bleed toward right edge like design */
   align-items: center;
   position: relative;
 }
 
+/*
+  image-wrapper is the bounding box for the entire right visual group.
+  Cards are positioned as % of this box — matching design coordinates.
+  Design right-side group is ~748px wide within the 56% column.
+*/
 .image-wrapper {
   position: relative;
   width: 100%;
-  max-width: 580px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  max-width: 620px;
+  /* reserve space so floating cards that hang outside don't clip */
+  padding: 36px 60px 36px 80px;
 }
 
 .background-shape {
   position: absolute;
-  top: 15%;
-  right: -5%;
-  width: 110%;
+  top: 0;
+  right: 0;
+  width: 90%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
   z-index: 1;
 }
 
 .main-person-img {
-  height: auto;
-  object-fit: contain;
-  z-index: 10;
   position: relative;
-  /* margin-top: -20px; */
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - var(--nav-height) - 144px);
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 10;
+  display: block;
 }
 
+/* ── Floating data cards ──────────────── */
 .floating-card {
   position: absolute;
   z-index: 20;
@@ -199,34 +238,42 @@
   display: block;
   max-width: 100%;
   height: auto;
-  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.1));
 }
 
+/*
+  Design coords (1440px base):
+  Japan Data card  → x=749, y=312 → ~35% from top, bridges left edge of wrapper
+  Japan Pricing    → x=1198, y=206 → ~8% top, right side
+  1 GB card        → x=1244, y=393 → ~55% top, right side
+*/
 .card-japan-data {
-  top: 30%;
-  left: -20%;
-  width: 320px;
+  top: 36%;
+  left: -2%;          /* bridges left edge — matches design */
+  width: 52%;
+  max-width: 300px;
   animation: float 6s ease-in-out infinite;
 }
 
 .card-japan-pricing {
-  top: 8%;
-  right: -10%;
-  width: 250px;
+  top: 5%;
+  right: -4%;         /* floats just past right edge */
+  width: 42%;
+  max-width: 240px;
   animation: floatReverse 5s ease-in-out infinite;
   animation-delay: 1s;
 }
 
 .card-gb {
-  top: 55%;
-  right: 5%;
-  width: 140px;
+  top: 54%;
+  right: -4%;
+  width: 22%;
+  max-width: 130px;
   animation: float 7s ease-in-out infinite;
   animation-delay: 2s;
 }
 
-
-/* Intro Animations */
+/* ── Intro Animations ─────────────────── */
 .animate-slideUp {
   opacity: 0;
   animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -256,23 +303,58 @@
   animation-delay: 0.3s;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .hero-container {
-    flex-direction: column;
-    text-align: center;
+/* ════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════ */
+
+/* 1200px — tighten proportions */
+@media (max-width: 1200px) {
+  .hero-content {
+    flex: 0 0 46%;
+    max-width: 460px;
   }
 
-  .hero-content {
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 50px;
+  .hero-assets {
+    flex: 0 0 54%;
   }
 
   .hero-title {
-    font-size: 3.5rem;
+    font-size: 3rem;
+  }
+
+  .image-wrapper {
+    padding: 28px 48px 28px 64px;
+  }
+}
+
+/* 900px — MOBILE: stack vertically, full scroll */
+@media (max-width: 900px) {
+  .hero-section {
+    height: auto;
+    min-height: 100dvh;
+    padding-top: calc(var(--nav-height) + 48px);
+    padding-bottom: 48px;
+  }
+
+  .hero-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  /* Stack: left column full-width, centred */
+  .hero-content {
+    flex: 1 1 auto;
+    max-width: 540px;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-assets {
+    flex: 1 1 auto;
+    width: 100%;
+    justify-content: center;
   }
 
   .bullet-item {
@@ -283,87 +365,79 @@
     justify-content: center;
   }
 
-  .search-box {
-    max-width: 400px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
   .image-wrapper {
-    max-width: 500px;
-    margin-top: 40px;
+    max-width: 420px;
+    width: 100%;
+    /* Tighter padding on mobile so cards stay inside viewport */
+    padding: 24px 48px 24px 48px;
   }
 
+  .hero-title {
+    font-size: 2.6rem;
+  }
+
+  /* Cards: scale down, keep inside wrapper — NO overflow on phone */
   .card-japan-data {
-    left: -10%;
-    width: 280px;
+    top: 32%;
+    left: -4%;
+    width: 58%;
+    max-width: 220px;
   }
 
   .card-japan-pricing {
-    right: -5%;
-    width: 220px;
+    top: 2%;
+    right: -6%;
+    width: 46%;
+    max-width: 180px;
   }
 
   .card-gb {
-    right: 8%;
-    width: 120px;
+    top: 56%;
+    right: -6%;
+    width: 25%;
+    max-width: 95px;
   }
 }
 
-@media (max-width: 640px) {
+/* 600px — small phones */
+@media (max-width: 600px) {
   .hero-title {
-    font-size: 2.8rem;
+    font-size: 2.1rem;
+    letter-spacing: -0.3px;
   }
 
-  .bullet-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .bullet-item p {
-    font-size: 1rem;
-    text-align: left;
-  }
-
-  .search-label {
-    font-size: 1.1rem;
-  }
-
-  .flag-item {
-    font-size: 1.5rem;
-    padding: 6px;
-  }
-
-  /* Keep floating cards and background shape fully visible but smaller on mobile */
   .image-wrapper {
-    max-width: 380px;
-  }
-
-  .background-shape {
-    top: 5%;
-    width: 125%;
-    right: -12%;
-  }
-
-  .main-person-img {
-    margin-top: -10px;
+    max-width: 300px;
+    padding: 20px 36px 20px 36px;
   }
 
   .card-japan-data {
-    top: 25%;
-    left: -15%;
-    width: 220px;
+    width: 62%;
+    max-width: 190px;
+    top: 30%;
+    left: -6%;
   }
 
   .card-japan-pricing {
-    top: -5%;
-    right: -10%;
-    width: 180px;
+    width: 48%;
+    max-width: 155px;
+    top: 0%;
+    right: -8%;
   }
 
   .card-gb {
-    top: 55%;
-    right: -2%;
-    width: 100px;
+    width: 27%;
+    max-width: 82px;
+    top: 57%;
+    right: -4%;
+  }
+
+  .primary-btn {
+    font-size: 0.9rem;
+    padding: 12px 24px;
+  }
+
+  .flag-item {
+    font-size: 1.4rem;
   }
 }
