@@ -1,0 +1,369 @@
+.hero-section {
+  padding-top: calc(var(--nav-height) + 60px);
+  min-height: 100vh;
+  padding-bottom: 60px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 580px;
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 32px;
+  letter-spacing: -1.5px;
+}
+
+.hero-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bullet-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: rgba(0, 102, 255, 0.08);
+  border-radius: 50%;
+}
+
+.bullet-item p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.hero-search-area {
+  margin-bottom: 40px;
+}
+
+.search-label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: var(--white);
+  border-radius: var(--border-radius-pill);
+  padding: 8px 16px 8px 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-light);
+  margin-bottom: 24px;
+  transition: all 0.3s;
+}
+
+.search-box:focus-within {
+  box-shadow: 0 12px 32px rgba(0, 102, 255, 0.15);
+  border-color: var(--primary-blue);
+}
+
+.search-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  background-color: var(--primary-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.main-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1.1rem;
+  padding: 0 16px;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.flags-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.flag-item {
+  font-size: 2rem;
+  line-height: 1;
+  padding: 8px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.flag-item:hover {
+  transform: scale(1.1) translateY(-4px);
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--primary-blue);
+  color: var(--white);
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 16px 36px;
+  border-radius: var(--border-radius-pill);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.primary-btn:hover {
+  background-color: var(--primary-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.3);
+}
+
+.btn-arrow {
+  transition: transform 0.3s ease;
+}
+
+.primary-btn:hover .btn-arrow {
+  transform: translateX(6px);
+}
+
+/* Right Assets Area */
+.hero-assets {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.background-shape {
+  position: absolute;
+  top: 15%;
+  right: -5%;
+  width: 110%;
+  z-index: 1;
+}
+
+.main-person-img {
+  height: auto;
+  object-fit: contain;
+  z-index: 10;
+  position: relative;
+  /* margin-top: -20px; */
+}
+
+.floating-card {
+  position: absolute;
+  z-index: 20;
+}
+
+.floating-card img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.12));
+}
+
+.card-japan-data {
+  top: 30%;
+  left: -20%;
+  width: 320px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.card-japan-pricing {
+  top: 8%;
+  right: -10%;
+  width: 250px;
+  animation: floatReverse 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.card-gb {
+  top: 55%;
+  right: 5%;
+  width: 140px;
+  animation: float 7s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+
+/* Intro Animations */
+.animate-slideUp {
+  opacity: 0;
+  animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUp-delay-1 {
+  opacity: 0;
+  animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.15s;
+}
+
+.animate-slideUp-delay-2 {
+  opacity: 0;
+  animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.3s;
+}
+
+.animate-slideUp-delay-3 {
+  opacity: 0;
+  animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.45s;
+}
+
+.animate-fadeIn-slow {
+  opacity: 0;
+  animation: fadeIn 1.2s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 50px;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .bullet-item {
+    justify-content: center;
+  }
+
+  .flags-row {
+    justify-content: center;
+  }
+
+  .search-box {
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .image-wrapper {
+    max-width: 500px;
+    margin-top: 40px;
+  }
+
+  .card-japan-data {
+    left: -10%;
+    width: 280px;
+  }
+
+  .card-japan-pricing {
+    right: -5%;
+    width: 220px;
+  }
+
+  .card-gb {
+    right: 8%;
+    width: 120px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .bullet-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bullet-item p {
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .search-label {
+    font-size: 1.1rem;
+  }
+
+  .flag-item {
+    font-size: 1.5rem;
+    padding: 6px;
+  }
+
+  /* Keep floating cards and background shape fully visible but smaller on mobile */
+  .image-wrapper {
+    max-width: 380px;
+  }
+
+  .background-shape {
+    top: 5%;
+    width: 125%;
+    right: -12%;
+  }
+
+  .main-person-img {
+    margin-top: -10px;
+  }
+
+  .card-japan-data {
+    top: 25%;
+    left: -15%;
+    width: 220px;
+  }
+
+  .card-japan-pricing {
+    top: -5%;
+    right: -10%;
+    width: 180px;
+  }
+
+  .card-gb {
+    top: 55%;
+    right: -2%;
+    width: 100px;
+  }
+}
